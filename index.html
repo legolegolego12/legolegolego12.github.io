@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>My Stockhub</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px/1.6 system-ui, sans-serif; max-width: 38rem; margin: 3rem auto; padding: 0 1.25rem; }
+  h1 { font-size: 1.8rem; margin-bottom: .5rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; }
+  #login { border: 2px solid #2a7d6b; border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+  #login h2 { margin-top: 0; }
+  textarea { width: 100%; box-sizing: border-box; font: 14px/1.4 monospace; padding: .5rem; }
+  button { font: inherit; padding: .5rem 1rem; margin-top: .5rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>My Stockhub</h1>
+
+<section id="login" hidden>
+  <h2 id="login-title"></h2>
+  <p id="login-text"></p>
+  <textarea id="address" rows="4" readonly aria-label="Address to copy"></textarea>
+  <button id="copy" type="button">Copy</button>
+</section>
+
+<p>My Stockhub to prywatna aplikacja magazynowa małego sklepu z używanymi grami i akcesoriami retro z Japonii.</p>
+
+<h2>Co robi aplikacja</h2>
+<p>Prowadzi stan magazynowy sklepu i odczytuje jego własne oferty, ogłoszenia i zamówienia z serwisów sprzedażowych. Docelowo będzie też wystawiać, aktualizować i kończyć własne ogłoszenia sklepu.</p>
+
+<h2>Kto z niej korzysta</h2>
+<p>Tylko właściciel sklepu, wyłącznie z własnymi kontami. Aplikacja nie jest udostępniana innym sprzedawcom.</p>
+
+<h2>Dane</h2>
+<p>Aplikacja działa na własnym sprzęcie właściciela. Nie pobiera ogłoszeń innych użytkowników. Dane kupujących służą wyłącznie do obsługi zamówień i nie są nikomu udostępniane do innych celów. Ta strona nie zbiera żadnych danych.</p>
+
+<h2>In English</h2>
+<p lang="en">My Stockhub is a private stock-keeping app for a small shop selling used retro games and accessories from Japan. It keeps stock up to date and is meant to manage the shop's own listings. Only the shop's owner uses it, with their own marketplace accounts.</p>
+
+<script>
+  // After an OLX login the address holds a one-time code. It is only shown here, never sent anywhere.
+  const query = new URLSearchParams(location.search);
+  const $ = id => document.getElementById(id);
+  if (query.has('code') || query.has('error')) {
+    const ok = query.has('code');
+    $('login').hidden = false;
+    $('login-title').textContent = ok ? 'OLX login worked' : 'OLX login did not work';
+    $('login-text').textContent = ok
+      ? 'Copy this address and paste it into StockHub within 10 minutes.'
+      : 'Nothing was connected. Go back to StockHub and try again. OLX sent this address:';
+    $('address').value = location.href;
+    $('copy').onclick = async () => {
+      $('address').select();
+      try { await navigator.clipboard.writeText(location.href); $('copy').textContent = 'Copied'; }
+      catch { $('copy').textContent = 'Press Ctrl+C to copy'; }
+    };
+  }
+</script>
+</body>
+</html>
